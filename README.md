@@ -1,8 +1,21 @@
-# KuaiRand 추천 시스템 텀프로젝트
+# KuaiRand · 숏폼 영상 추천
 
-**연구 질문: 시청 이력 기반 Item-KNN에 영상 태그를 추가하면 추천 성능이 좋아지는가?**
+**시청 이력에 영상 태그를 더하면 관심 있는 영상을 더 높은 순위에 추천할 수 있을까?**
 
-인기순 추천, Item-KNN, Hybrid를 비교하고 기존 사용자 ID로 영상 최대 10개를 추천합니다.
+KuaiRand-Pure 데이터로 인기순 추천, 시청 이력 기반 Item-KNN, 이력과 태그를 결합한 Hybrid를 비교했습니다. [추천 데모](src/demo.py)에서는 사용자 ID를 입력하면 최대 10개 영상을 추천받을 수 있습니다.
+
+## 태그를 추가했을 때의 변화
+
+이웃 수를 750으로 고정하고 같은 사용자 7,737명과 후보 영상에 두 모델을 적용했습니다. 태그를 추가하자 관심 영상이 상위에 얼마나 잘 배치됐는지를 나타내는 **NDCG@10이 평균 0.00315 상승**했습니다.
+
+| 지표 | Item-KNN | Hybrid | 평균 차이의 95% 신뢰구간 |
+|---|---:|---:|---:|
+| NDCG@10 | 0.3334 | 0.3365 | +0.0011 ~ +0.0052 |
+| Recall@10 | 0.3882 | 0.3909 | −0.0016 ~ +0.0070 |
+
+사용자별 NDCG@10은 35.2%에서 올랐고, 30.0%에서 같았으며, 34.7%에서 낮아졌습니다. Recall@10의 차이는 신뢰구간에 0이 포함돼 개선 여부가 불확실했습니다.
+
+[같은 이웃 수로 비교한 결과](results/analysis_k750/same_k750_metrics.csv) · [사용자별 변화와 신뢰구간](results/analysis_k750/paired_bootstrap_results.csv) · [추천 점수 계산](src/hybrid.py) · [분석 코드](src/analyze_results.py)
 
 ## 빠른 실행 순서
 
@@ -22,7 +35,7 @@ Windows PowerShell 기준이며 개발에 사용한 Python은 3.13.7입니다.
 아래 명령은 프로젝트를 처음 내려받을 때 실행합니다.
 
 ```powershell
-git clone https://github.com/junhyeokjjangjjangman/kuairand-recsys.git
+git clone https://github.com/junhyeokio/kuairand-recsys.git
 cd kuairand-recsys
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -252,5 +265,3 @@ Item-KNN 대비 NDCG 개선에는 통계적 근거가 있지만 Recall 개선은
 | 새로운 이웃 수의 점수 파일이 없음 | `run_item_knn.py`부터 다시 실행 |
 | `Complete Step 1` 오류 | 확장 검증·설정 선택·테스트 실행까지 완료했는지 확인 |
 | 알 수 없는 사용자 ID | 데이터에 존재하는 사용자 ID 입력. 예: `5` |
-
-저장소: https://github.com/junhyeokjjangjjangman/kuairand-recsys
