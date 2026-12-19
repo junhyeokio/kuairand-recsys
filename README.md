@@ -213,6 +213,8 @@ Item-KNN 대비 NDCG 개선에는 통계적 근거가 있지만 Recall 개선은
 
 ## 8. 분석 결과와 코드 위치
 
+[결과 파일 안내](results/README.md)에서 최종 성능표와 설정별 검증 결과를 찾아볼 수 있습니다. 모델별 사용자 점수는 [Item-KNN](results/validation/item_knn)과 [Hybrid](results/validation/hybrid) 폴더에 나누어 저장합니다.
+
 | 위치 | 내용 |
 |---|---|
 | `src/config.py` | 데이터 경로·기간·평가 조건·탐색 범위 |

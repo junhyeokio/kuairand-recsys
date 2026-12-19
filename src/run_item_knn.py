@@ -19,7 +19,8 @@ from item_knn import (
 
 
 def main():
-    RESULT_DIR.mkdir(parents=True, exist_ok=True)
+    user_results_dir = RESULT_DIR / "validation" / "item_knn"
+    user_results_dir.mkdir(parents=True, exist_ok=True)
 
     sizes = sorted(set(NEIGHBOR_SIZES))
 
@@ -95,8 +96,8 @@ def main():
         )
 
         per_user.to_csv(
-            RESULT_DIR
-            / f"item_knn_validation_k{n_neighbors}_users.csv",
+            user_results_dir
+            / f"k{n_neighbors}_users.csv",
             index=False,
         )
 

@@ -12,7 +12,8 @@ from hybrid import combine_scores, MINMAX_EPS, HYBRID_SCORING_RULE
 
 
 def main():
-    RESULT_DIR.mkdir(parents=True, exist_ok=True)
+    user_results_dir = RESULT_DIR / "validation" / "hybrid"
+    user_results_dir.mkdir(parents=True, exist_ok=True)
     sizes = sorted(set(NEIGHBOR_SIZES))
     weights = sorted(set(CF_WEIGHTS))
     if not sizes or not weights:
@@ -51,7 +52,7 @@ def main():
             rows.append(row)
             alpha_tag = str(alpha).replace(".", "p")
             per_user.to_csv(
-                RESULT_DIR / f"hybrid_validation_k{neighbors}_a{alpha_tag}_users.csv",
+                user_results_dir / f"k{neighbors}_a{alpha_tag}_users.csv",
                 index=False,
             )
 
